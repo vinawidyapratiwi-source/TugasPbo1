@@ -8,7 +8,8 @@ package com.mycompany.tugaspbo1;
  *
  * @author Hype AMD
  */
-public class DataPelapor {
+public abstract class DataPelapor {
+
     protected String nama;
     protected String npm;
     protected String prodi;
@@ -18,5 +19,7 @@ public class DataPelapor {
         this.npm = npm;
         this.prodi = prodi;
     }
+
+    // Abstract method
+    public abstract void tampilkanData();
 }
-    
