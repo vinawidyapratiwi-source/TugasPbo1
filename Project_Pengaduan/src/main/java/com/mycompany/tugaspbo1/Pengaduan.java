@@ -14,20 +14,32 @@ public class Pengaduan extends DataPelapor implements TindakLanjut {
     private String deskripsi;
     private String status;
 
+    // Relasi antar-objek
+    private Petugas petugas;
+
     public Pengaduan(String nama, String npm, String prodi,
-                     String fasilitas, String deskripsi) {
+                     String fasilitas, String deskripsi,
+                     Petugas petugas) {
 
         super(nama, npm, prodi);
+
+        if (nama == null || nama.isBlank()
+                || npm == null || npm.isBlank()
+                || fasilitas == null || fasilitas.isBlank()
+                || deskripsi == null || deskripsi.isBlank()) {
+            throw new IllegalArgumentException(
+                "Data pengaduan tidak boleh kosong!"
+            );
+        }
 
         this.fasilitas = fasilitas;
         this.deskripsi = deskripsi;
         this.status = "Menunggu";
+        this.petugas = petugas;
     }
 
-    // Polymorphism / Override dari abstract class
     @Override
     public void tampilkanData() {
-
         System.out.println("=== DATA PENGADUAN ===");
         System.out.println("Nama      : " + nama);
         System.out.println("NPM       : " + npm);
@@ -35,12 +47,18 @@ public class Pengaduan extends DataPelapor implements TindakLanjut {
         System.out.println("Fasilitas : " + fasilitas);
         System.out.println("Deskripsi : " + deskripsi);
         System.out.println("Status    : " + status);
+
+        System.out.println("\n=== DATA PETUGAS ===");
+
+        if (petugas != null) {
+            petugas.tampilkanPetugas();
+        } else {
+            System.out.println("Belum ada petugas.");
+        }
     }
 
-    // Implementasi dari interface TindakLanjut
     @Override
     public void prosesPengaduan() {
-
         status = "Sedang Diproses";
         System.out.println("Pengaduan sedang diproses.");
     }

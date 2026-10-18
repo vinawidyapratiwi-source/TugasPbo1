@@ -12,29 +12,43 @@ public class TugasPbo1 {
 
   public static void main(String[] args) {
 
-        Pengaduan pengaduan1 = new Pengaduan(
-            "Vina Widya Pratiwi",
-            "2557071006",
-            "Ilmu Komputer",
-            "AC Kelas MIPA T A",
-            "AC tidak menyala"
-        );
+       try {
+            Petugas petugas1 = new Petugas(
+                "Andi Saputra",
+                "Staf Sarana dan Prasarana"
+            );
 
-        // Polymorphism
-        DataPelapor data = pengaduan1;
+            Pengaduan pengaduan1 = new Pengaduan(
+                "Vina Widya Pratiwi",
+                "2557071006",
+                "Ilmu Komputer",
+                "AC Kelas MIPA T A",
+                "AC tidak menyala",
+                petugas1
+            );
 
-        data.tampilkanData();
+            DataPelapor data = pengaduan1;
+            data.tampilkanData();
 
-        System.out.println();
+            System.out.println();
 
-        // Interface
-        TindakLanjut tindak = pengaduan1;
+            TindakLanjut tindak = pengaduan1;
+            tindak.prosesPengaduan();
 
-        tindak.prosesPengaduan();
+            System.out.println("\n=== DATA SETELAH DIPROSES ===");
+            data.tampilkanData();
 
-        System.out.println();
+        } catch (IllegalArgumentException e) {
 
-        // Menampilkan data setelah diproses
-        data.tampilkanData();
-    }
+            System.out.println("Terjadi kesalahan: " + e.getMessage());
+
+        } catch (Exception e) {
+
+            System.out.println("Terjadi error: " + e.getMessage());
+
+        } finally {
+
+            System.out.println("\nProgram selesai dijalankan.");
+        }
+  }
 }
